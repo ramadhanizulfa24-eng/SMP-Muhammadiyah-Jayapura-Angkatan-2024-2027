@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    background-color: #0b101b;
+    color: #f1f4f9;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.film-grain {
+  background-image: radial-gradient(rgba(241, 244, 249, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.masking-tape {
+  background: linear-gradient(
+    135deg,
+    rgba(242, 183, 5, 0.28) 0%,
+    rgba(242, 183, 5, 0.14) 100%
+  );
+  backdrop-filter: blur(2px);
+  border-left: 1px dashed rgba(242, 183, 5, 0.35);
+  border-right: 1px dashed rgba(242, 183, 5, 0.35);
+}
+
+/* Efek menyala (glow) pada judul & elemen penting */
+.title-glow {
+  text-shadow:
+    0 0 8px rgba(255, 248, 225, 0.68),
+    0 0 22px rgba(242, 183, 5, 0.68),
+    0 0 46px rgba(242, 183, 5, 0.44);
+}
+
+.accent-glow {
+  text-shadow:
+    0 0 10px rgba(253, 230, 138, 0.9),
+    0 0 24px rgba(242, 183, 5, 0.85),
+    0 0 48px rgba(242, 183, 5, 0.55);
+}
+
+/* Efek menyala pada garis-garis Struktur Kelas 9E */
+.line-glow {
+  background-color: #fde047;
+  box-shadow:
+    0 0 8px #fde047,
+    0 0 18px rgba(242, 183, 5, 0.95),
+    0 0 36px rgba(242, 183, 5, 0.72);
+}
+
+.card-glow {
+  box-shadow:
+    0 0 0 1px rgba(250, 204, 21, 0.55),
+    0 0 20px rgba(242, 183, 5, 0.28),
+    0 0 44px rgba(242, 183, 5, 0.14);
+}
+
+/* Utilitas Buku 3D Scrapbook */
+.book-perspective {
+  perspective: 2200px;
+  -webkit-perspective: 2200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-cloth-blue {
+  background:
+    radial-gradient(circle at 22% 18%, rgba(96, 165, 250, 0.18), transparent 52%),
+    radial-gradient(circle at 82% 84%, rgba(242, 183, 5, 0.1), transparent 48%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(145deg, #173c7a 0%, #0e2652 54%, #081736 100%);
+}
+
+.book-paper-page {
+  background-color: #f6efe0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)'/%3E%3C/svg%3E"),
+    linear-gradient(
+      to right,
+      transparent 0px,
+      transparent 28px,
+      rgba(190, 68, 68, 0.17) 28px,
+      rgba(190, 68, 68, 0.17) 29px,
+      transparent 29px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 25px,
+      rgba(49, 87, 148, 0.17) 25px,
+      rgba(49, 87, 148, 0.17) 26px
+    ),
+    linear-gradient(180deg, #faf4e8 0%, #efe3cc 100%);
+  background-size: 160px 160px, 100% 100%, 100% 26px, 100% 100%;
+  background-position: 0 0, 0 0, 0 14px, 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
